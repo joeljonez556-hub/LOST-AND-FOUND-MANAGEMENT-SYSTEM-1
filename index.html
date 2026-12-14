@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusFind — Centralized Student Lost &amp; Found Portal</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Top Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" data-nav="home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m21 21-4.35-4.35"></path>
+            <path d="M11 8v6M8 11h6"></path>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>CampusFind</strong>
+          <small>TCE Madurai &bull; Lost &amp; Found</small>
+        </span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#home" class="nav-link active" data-nav="home">Home</a>
+        <a href="#browse" class="nav-link" data-nav="browse">Browse Items</a>
+        <a href="#report" class="nav-link" data-nav="report">Report Item</a>
+        <a href="#map" class="nav-link" data-nav="map">Campus Map &amp; QR</a>
+        <a href="#dashboard" class="nav-link" data-nav="dashboard">
+          Dashboard <span class="nav-pill hidden" id="dashMatchPill">0</span>
+        </a>
+        <a href="#admin" class="nav-link" data-nav="admin" id="adminNavLink">Admin</a>
+      </nav>
+
+      <div class="nav-actions" id="navActions">
+        <div class="notif-wrapper hidden" id="notifWrapper">
+          <button class="icon-btn" id="notifBellBtn" aria-label="Notifications" title="Notifications">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+            <span class="badge-dot hidden" id="notifCountBadge">0</span>
+          </button>
+          <div class="notif-dropdown hidden" id="notifDropdown">
+            <div class="notif-header">
+              <strong>Notifications</strong>
+              <button class="btn-link" id="markAllReadBtn">Mark all read</button>
+            </div>
+            <div class="notif-list" id="notifDropdownList"></div>
+          </div>
+        </div>
+
+        <div id="authControls"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- Main Content Views -->
+  <main class="main-content">
+    <!-- VIEW 1: HOME -->
+    <section class="view active" id="view-home" data-view="home">
+      <div class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <span class="eyebrow">Centralized Campus Recovery Platform</span>
+            <h1>Lost something on campus? Find &amp; verify it in one place.</h1>
+            <p class="hero-subtitle">
+              Skip scattered WhatsApp groups and notice boards. Report lost or found belongings, get instant smart-match alerts, and verify ownership securely before handover.
+            </p>
+
+            <form class="hero-search" id="heroSearchForm">
+              <input type="text" id="heroSearchInput" placeholder="Search e.g. phone, wallet, water bottle, Central Library..." aria-label="Search lost and found items" />
+              <button type="submit" class="btn btn-primary">Search</button>
+            </form>
+
+            <div class="hero-cta">
+              <a href="#report?type=lost" class="btn btn-lost" data-report-type="lost">+ Report Lost Item</a>
+              <a href="#report?type=found" class="btn btn-found" data-report-type="found">+ Report Found Item</a>
+              <a href="#map" class="btn btn-ghost" data-nav="map">Explore Campus Map</a>
+            </div>
+          </div>
+
+          <div class="hero-stats-card">
+            <h3>Live Campus Recovery Pulse</h3>
+            <div class="stats-grid" id="homeStatsGrid"></div>
+            <div class="scenario-callout">
+              <strong>Thiagarajar College of Engineering (TCE)</strong>
+              <p>Report lost or found items across TCE blocks, Central Library, KM Auditorium, Food Court, and Hostels. Only student-reported items appear here.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container section-block">
+        <div class="section-header">
+          <div>
+            <h2>How CampusFind Works</h2>
+            <p class="muted">Four secure steps from losing an item to verified recovery</p>
+          </div>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-num">1</span>
+            <h4>Report Lost or Found</h4>
+            <p>Submit item details, location, date, optional photo, and a hidden identifying detail kept private.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">2</span>
+            <h4>Automatic Smart Match</h4>
+            <p>Our matcher pairs synonyms (e.g. bottle &harr; flask), locations, dates, and image colors instantly.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">3</span>
+            <h4>Secure Claim Verification</h4>
+            <p>Owners submit hidden proof details. Finders or admins verify without exposing private data publicly.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">4</span>
+            <h4>Verified Handover</h4>
+            <p>Once approved, contact/custody details unlock and the item is marked safely returned.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="container section-block">
+        <div class="section-header">
+          <div>
+            <h2>Recent Lost Items</h2>
+            <p class="muted">Help fellow students locate their missing belongings</p>
+          </div>
+          <a href="#browse?type=lost" class="btn btn-outline btn-sm" id="viewAllLostBtn">View all lost &rarr;</a>
+        </div>
+        <div class="items-grid" id="homeRecentLost"></div>
+      </div>
+
+      <div class="container section-block">
+        <div class="section-header">
+          <div>
+            <h2>Recent Found Items</h2>
+            <p class="muted">Spot something yours? Click to submit an ownership claim</p>
+          </div>
+          <a href="#browse?type=found" class="btn btn-outline btn-sm" id="viewAllFoundBtn">View all found &rarr;</a>
+        </div>
+        <div class="items-grid" id="homeRecentFound"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: BROWSE ITEMS -->
+    <section class="view" id="view-browse" data-view="browse">
+      <div class="container page-header">
+        <div>
+          <h1>Browse Lost &amp; Found Items</h1>
+          <p class="muted">Public listings redact private contact info &amp; hidden verification clues for security.</p>
+        </div>
+        <div class="header-actions">
+          <a href="#report?type=lost" class="btn btn-lost btn-sm" data-report-type="lost">+ Lost Item</a>
+          <a href="#report?type=found" class="btn btn-found btn-sm" data-report-type="found">+ Found Item</a>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="filter-bar card">
+          <div class="filter-row">
+            <div class="field grow">
+              <label for="filterKeyword">Search Keywords</label>
+              <input type="text" id="filterKeyword" placeholder="Item name, color, brand, description..." />
+            </div>
+            <div class="field">
+              <label for="filterType">Type</label>
+              <select id="filterType">
+                <option value="all">All Reports</option>
+                <option value="lost">Lost Only</option>
+                <option value="found">Found Only</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="filterCategory">Category</label>
+              <select id="filterCategory">
+                <option value="all">All Categories</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="filterLocation">Location</label>
+              <select id="filterLocation">
+                <option value="all">All Locations</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="filterDate">Date</label>
+              <input type="date" id="filterDate" />
+            </div>
+            <div class="field">
+              <label for="filterStatus">Status</label>
+              <select id="filterStatus">
+                <option value="open">Active &amp; Claim Pending</option>
+                <option value="all">All Statuses</option>
+                <option value="active">Active Only</option>
+                <option value="claim_pending">Claim Pending</option>
+                <option value="returned">Returned</option>
+                <option value="expired">Expired</option>
+              </select>
+            </div>
+            <div class="field filter-reset-col">
+              <label>&nbsp;</label>
+              <button type="button" class="btn btn-ghost" id="clearFiltersBtn">Reset</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="browse-meta">
+          <span id="browseResultCount">0 items</span>
+          <span class="privacy-pill" title="Contact info and hidden verification clues are never exposed publicly">
+            Privacy Shield Active: Private details hidden
+          </span>
+        </div>
+
+        <div class="items-grid" id="browseItemsGrid"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: REPORT ITEM -->
+    <section class="view" id="view-report" data-view="report">
+      <div class="container page-header">
+        <div>
+          <h1 id="reportHeading">Report a Lost or Found Item</h1>
+          <p class="muted">Smart matching automatically scans opposite reports immediately after submission.</p>
+        </div>
+        <div class="segmented-control" role="tablist" aria-label="Report type">
+          <button type="button" class="seg-btn active" id="tabReportLost" data-type="lost">Lost Item (Module 1)</button>
+          <button type="button" class="seg-btn" id="tabReportFound" data-type="found">Found Item (Module 2)</button>
+        </div>
+      </div>
+
+      <div class="container report-layout">
+        <form class="card form-card" id="reportForm">
+          <input type="hidden" id="reportTypeInput" value="lost" />
+
+          <div class="auth-gate-banner hidden" id="reportAuthBanner">
+            <div>
+              <strong>Sign in required to submit a report</strong>
+              <p>Sign in with a student account or use a 1-click Demo Student login so matches &amp; claims link to your dashboard.</p>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="reportSignInBtn">Sign In / Demo Login</button>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="itemTitle">Item Name *</label>
+              <input type="text" id="itemTitle" required placeholder="e.g. Black wallet, Silver earbuds, Water bottle" />
+            </div>
+
+            <div class="field">
+              <label for="itemCategory">Category *</label>
+              <select id="itemCategory" required></select>
+            </div>
+
+            <div class="field">
+              <label for="itemLocation">Location *</label>
+              <select id="itemLocation" required></select>
+            </div>
+
+            <div class="field split-2">
+              <div>
+                <label for="itemDate">Date *</label>
+                <input type="date" id="itemDate" required />
+              </div>
+              <div>
+                <label for="itemTime">Approx. Time</label>
+                <input type="time" id="itemTime" />
+              </div>
+            </div>
+
+            <div class="field full">
+              <label for="itemDescription">Public Description *</label>
+              <textarea id="itemDescription" rows="3" required placeholder="Describe color, brand, size, or general appearance (avoid revealing secret identifying details if reporting a found item)."></textarea>
+            </div>
+
+            <!-- Found Item Specific Fields -->
+            <div class="field found-only hidden" id="custodyGroup">
+              <label for="itemCustody">Current Item Custody Status *</label>
+              <select id="itemCustody"></select>
+            </div>
+
+            <div class="field found-only hidden" id="promptGroup">
+              <label for="itemVerificationPrompt">Verification Question for Claimants</label>
+              <input type="text" id="itemVerificationPrompt" placeholder="e.g. What card, photo, or sticker is inside?" />
+            </div>
+
+            <!-- Security Feature: Hidden Detail -->
+            <div class="field full security-box">
+              <label for="itemHiddenDetail">
+                <span id="hiddenDetailLabel">Private Identifying Detail (Hidden from Public)</span>
+                <span class="security-tag">Security Feature</span>
+              </label>
+              <textarea id="itemHiddenDetail" rows="2" placeholder="e.g. Metro smartcard and small passport photo inside inner flap — used to verify true owner during claims."></textarea>
+              <small class="help-text">Never displayed on public item cards. Only visible to you and administrators/claim reviewers.</small>
+            </div>
+
+            <div class="field">
+              <label for="itemContact">Private Contact Information *</label>
+              <input type="text" id="itemContact" required placeholder="Campus email or phone (never shown publicly)" />
+            </div>
+
+            <div class="field">
+              <label for="itemImageInput">Item Photograph <span id="photoOptionalTag">(Optional)</span></label>
+              <div class="upload-box" id="uploadBox">
+                <input type="file" id="itemImageInput" accept="image/*" />
+                <div class="upload-placeholder" id="uploadPlaceholder">
+                  <span>Click or drop an image (PNG, JPG, WebP)</span>
+                </div>
+                <div class="upload-preview hidden" id="uploadPreview">
+                  <img id="uploadPreviewImg" alt="Uploaded item preview" />
+                  <button type="button" class="btn btn-ghost btn-xs" id="clearImageBtn">Remove</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-footer">
+            <button type="button" class="btn btn-ghost" id="fillDemoReportBtn">Auto-fill Sample</button>
+            <button type="submit" class="btn btn-primary" id="submitReportBtn">Submit Report &amp; Find Matches</button>
+          </div>
+        </form>
+
+        <aside class="report-sidebar">
+          <div class="card">
+            <h3>Pin Location on Campus</h3>
+            <p class="muted small">Click any building below to set the report location.</p>
+            <div class="mini-map-container" id="reportMiniMap"></div>
+          </div>
+
+          <div class="card security-tips">
+            <h3>Security &amp; Privacy Guidelines</h3>
+            <ul>
+              <li><strong>Keep secrets hidden:</strong> For found wallets, phones, or bags, leave out serial numbers or hidden contents from the public description.</li>
+              <li><strong>Private contact:</strong> Your phone/email stays hidden until a claim is verified.</li>
+              <li><strong>Instant matching:</strong> Synonyms like <em>water bottle</em> &harr; <em>flask</em> are matched automatically.</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- VIEW 4: CAMPUS MAP & QR HUB -->
+    <section class="view" id="view-map" data-view="map">
+      <div class="container page-header">
+        <div>
+          <h1>Campus Location Map &amp; QR Reporting Hub</h1>
+          <p class="muted">Visualize lost &amp; found hotspots across campus and generate scannable QR posters for buildings.</p>
+        </div>
+      </div>
+
+      <div class="container map-hub-grid">
+        <div class="card map-card">
+          <div class="card-head">
+            <h3>Interactive Campus Map</h3>
+            <span class="muted small" id="mapSelectionLabel">Click a building pin to inspect items</span>
+          </div>
+          <div id="interactiveCampusMap" class="campus-map-svg-wrap"></div>
+          <div class="map-legend">
+            <span><i class="dot dot-lost"></i> Lost Reports</span>
+            <span><i class="dot dot-found"></i> Found Reports</span>
+            <button type="button" class="btn btn-ghost btn-xs" id="mapShowAllBtn">Show All Buildings</button>
+          </div>
+        </div>
+
+        <div class="map-side-col">
+          <div class="card">
+            <div class="card-head">
+              <h3 id="mapItemsTitle">Items Across Campus</h3>
+              <span class="pill" id="mapItemsCount">0</span>
+            </div>
+            <div class="map-items-list" id="mapItemsList"></div>
+          </div>
+
+          <div class="card qr-card" id="qrPosterCard">
+            <div class="card-head">
+              <h3>QR-Based Item Reporting</h3>
+              <span class="pill pill-indigo">Unique Feature</span>
+            </div>
+            <p class="muted small">Place QR posters at campus buildings so students can scan &amp; report immediately with the location pre-filled.</p>
+            <div class="qr-controls">
+              <div class="field">
+                <label for="qrLocationSelect">Building</label>
+                <select id="qrLocationSelect"></select>
+              </div>
+              <div class="field">
+                <label for="qrTypeSelect">Default Form</label>
+                <select id="qrTypeSelect">
+                  <option value="found">Found Item</option>
+                  <option value="lost">Lost Item</option>
+                </select>
+              </div>
+            </div>
+            <div class="qr-poster-preview" id="qrPosterPreview">
+              <div class="qr-code-box" id="qrSvgBox"></div>
+              <div class="qr-poster-meta">
+                <strong id="qrPosterTitle">Central Library — Scan to Report</strong>
+                <code id="qrDeepLinkCode"></code>
+                <div class="qr-btn-row">
+                  <button type="button" class="btn btn-primary btn-sm" id="testQrLinkBtn">Simulate QR Scan</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="printQrBtn">Print Poster</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: USER DASHBOARD -->
+    <section class="view" id="view-dashboard" data-view="dashboard">
+      <div class="container page-header">
+        <div>
+          <h1>Student Dashboard</h1>
+          <p class="muted" id="dashboardSubtitle">Track your reports, smart matches, claims, and alerts.</p>
+        </div>
+      </div>
+
+      <div class="container" id="dashboardContent"></div>
+    </section>
+
+    <!-- VIEW 6: ADMIN DASHBOARD -->
+    <section class="view" id="view-admin" data-view="admin">
+      <div class="container page-header">
+        <div>
+          <h1>Administrator Dashboard</h1>
+          <p class="muted">Verify claims, moderate flagged reports, manage expiry archive, and oversee users.</p>
+        </div>
+        <div class="header-actions" id="adminHeaderActions"></div>
+      </div>
+
+      <div class="container" id="adminContent"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>CampusFind</strong> &mdash; Centralized Student Lost &amp; Found Portal
+      </div>
+      <div class="footer-meta">
+        <span>4 Modules: Lost Reporting &bull; Found Reporting &bull; Smart Matching &bull; Claim Verification</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL: AUTHENTICATION -->
+  <div class="modal-backdrop hidden" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3 id="authModalTitle">Sign in to CampusFind</h3>
+        <button class="modal-close" data-close-modal="authModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="segmented-control full-w" id="authTabSwitch">
+          <button type="button" class="seg-btn active" data-auth-tab="login">Sign In</button>
+          <button type="button" class="seg-btn" data-auth-tab="register">Register</button>
+        </div>
+
+        <form id="loginForm" class="auth-form">
+          <div class="field">
+            <label for="loginEmail">TCE Campus Email</label>
+            <input type="email" id="loginEmail" required placeholder="student@tce.edu" />
+          </div>
+          <div class="field">
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" required placeholder="Enter password" />
+          </div>
+          <p class="form-error hidden" id="loginError"></p>
+          <button type="submit" class="btn btn-primary full-w">Sign In</button>
+        </form>
+
+        <form id="registerForm" class="auth-form hidden">
+          <div class="field">
+            <label for="regName">Full Name</label>
+            <input type="text" id="regName" required placeholder="e.g. Anitha Sundaram" />
+          </div>
+          <div class="field">
+            <label for="regStudentId">Student / Roll No.</label>
+            <input type="text" id="regStudentId" required placeholder="e.g. 24CS105" />
+          </div>
+          <div class="field">
+            <label for="regEmail">TCE Campus Email</label>
+            <input type="email" id="regEmail" required placeholder="anitha@tce.edu" />
+          </div>
+          <div class="field">
+            <label for="regPassword">Password (min 6 chars)</label>
+            <input type="password" id="regPassword" required minlength="6" placeholder="Create a password" />
+          </div>
+          <p class="form-error hidden" id="registerError"></p>
+          <button type="submit" class="btn btn-primary full-w">Create Student Account</button>
+        </form>
+
+        <div class="demo-login-box">
+          <span class="demo-label">Quick 1-Click Demo Accounts</span>
+          <div class="demo-btns">
+            <button type="button" class="btn btn-outline btn-xs" data-demo-email="karthik@tce.edu" data-demo-pass="student123">Karthik Subramanian</button>
+            <button type="button" class="btn btn-outline btn-xs" data-demo-email="divya@tce.edu" data-demo-pass="student123">Divya Krishnan</button>
+            <button type="button" class="btn btn-outline btn-xs" data-demo-email="admin@tce.edu" data-demo-pass="admin123">TCE Admin</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ITEM DETAIL -->
+  <div class="modal-backdrop hidden" id="itemDetailModal" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h3 id="detailModalTitle">Item Details</h3>
+        <button class="modal-close" data-close-modal="itemDetailModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body" id="itemDetailBody"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: CLAIM ITEM -->
+  <div class="modal-backdrop hidden" id="claimModal" role="dialog" aria-modal="true" aria-labelledby="claimModalTitle">
+    <div class="modal modal-md">
+      <div class="modal-header">
+        <h3 id="claimModalTitle">Submit Ownership Claim</h3>
+        <button class="modal-close" data-close-modal="claimModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="claimForm">
+          <input type="hidden" id="claimItemId" />
+          <div class="claim-item-summary" id="claimItemSummary"></div>
+          <div class="prompt-callout hidden" id="claimVerificationPromptBox">
+            <strong>Finder's Verification Question:</strong>
+            <p id="claimVerificationPromptText"></p>
+          </div>
+          <div class="field">
+            <label for="claimOwnershipDetails">Identifying Information (Private to Finder/Admin) *</label>
+            <textarea id="claimOwnershipDetails" rows="3" required placeholder="Describe hidden details not listed publicly (e.g. specific cards inside, wallpaper, engraving, stickers, exact contents)..."></textarea>
+          </div>
+          <div class="field">
+            <label for="claimProofNote">Additional Proof / Student ID Note (Optional)</label>
+            <input type="text" id="claimProofNote" placeholder="e.g. Can show purchase receipt or student ID upon pickup" />
+          </div>
+          <p class="form-error hidden" id="claimError"></p>
+          <div class="modal-footer-actions">
+            <button type="button" class="btn btn-ghost" data-close-modal="claimModal">Cancel</button>
+            <button type="submit" class="btn btn-primary">Submit Claim for Verification</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: SMART MATCHES AFTER REPORTING -->
+  <div class="modal-backdrop hidden" id="smartMatchModal" role="dialog" aria-modal="true" aria-labelledby="smartMatchTitle">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h3 id="smartMatchTitle">Smart Match Recommendations</h3>
+        <button class="modal-close" data-close-modal="smartMatchModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body" id="smartMatchBody"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: REPORT ABUSE -->
+  <div class="modal-backdrop hidden" id="flagModal" role="dialog" aria-modal="true" aria-labelledby="flagModalTitle">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3 id="flagModalTitle">Flag Suspicious Submission</h3>
+        <button class="modal-close" data-close-modal="flagModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="flagForm">
+          <input type="hidden" id="flagItemId" />
+          <div class="field">
+            <label for="flagReason">Reason *</label>
+            <select id="flagReason" required>
+              <option value="Duplicate / Spam listing">Duplicate / Spam listing</option>
+              <option value="Inappropriate content or photo">Inappropriate content or photo</option>
+              <option value="Suspicious or false claim/report">Suspicious or false report</option>
+              <option value="Exposes private sensitive info">Exposes private sensitive info</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="flagNotes">Additional Notes</label>
+            <textarea id="flagNotes" rows="2" placeholder="Optional details for administrators..."></textarea>
+          </div>
+          <div class="modal-footer-actions">
+            <button type="button" class="btn btn-ghost" data-close-modal="flagModal">Cancel</button>
+            <button type="submit" class="btn btn-lost">Submit Flag</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/qr.js" defer></script>
+  <script src="js/matcher.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
